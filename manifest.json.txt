@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Guia Interativo do RT",
+  "short_name": "Guia RT",
+  "description": "Orientações para o comércio de agrotóxicos em Santa Catarina (Decreto 1.331/2017 e 1.037/2020).",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7F5",
+  "theme_color": "#0B5D3B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

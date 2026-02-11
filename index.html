@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guia Interativo do RT — Comércio de Agrotóxicos (SC)</title>
+
+  <style>
+    :root{
+      --green:#0B5D3B;
+      --green2:#1F8F5F;
+      --bg:#F4F7F5;
+
+      --paper:#FFFFFF;
+      --muted:#F3F5F7;
+      --border:#E5E7EB;
+
+      --text:#0F2F23;
+      --sub:#355E4C;
+
+      --warn:#9A3412;
+      --prot:#155E75;
+      --danger:#B91C1C;
+
+      --shadow:0 14px 30px rgba(0,0,0,.12);
+      --r:18px;
+      --r2:14px;
+
+      --maxw:980px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    main{
+      min-height:100vh;
+      padding:0 12px 88px; /* espaço pro bottom nav */
+    }
+    .wrap{max-width:var(--maxw); margin:0 auto;}
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .top-hero{
+      margin:12px auto 14px;
+      max-width:var(--maxw);
+      background:linear-gradient(135deg, rgba(11,93,59,.98), rgba(31,143,95,.98));
+      color:#fff;
+      border-radius: 0 0 26px 26px;
+      box-shadow:var(--shadow);
+      padding:18px 16px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .top-hero::after{
+      content:"";
+      position:absolute;
+      right:-80px; top:-80px;
+      width:220px; height:220px;
+      background:rgba(255,255,255,.12);
+      border-radius:70px;
+      transform:rotate(20deg);
+    }
+    .hero-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      position:relative;
+      z-index:1;
+    }
+    .hero-left{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      min-width:0;
+    }
+    .hero-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.12;
+      min-width:0;
+    }
+    .hero-title h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:.2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .hero-title small{
+      margin-top:6px;
+      font-size:12px;
+      font-weight:850;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      opacity:.95;
+      line-height:1.2;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .hero-desc{
+      margin:10px 0 0;
+      font-size:12.8px;
+      line-height:1.35;
+      opacity:.94;
+      max-width: 740px;
+      position:relative;
+      z-index:1;
+    }
+
+    .shield{
+      width:34px; height:34px;
+      border-radius:12px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      box-shadow: 0 10px 18px rgba(0,0,0,.14);
+      font-size:18px;
+      margin-top:1px;
+    }
+
+    .badge-sc{
+      width:46px; height:46px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:1000;
+      letter-spacing:.06em;
+      box-shadow: 0 10px 18px rgba(0,0,0,.14);
+      flex:0 0 auto;
+    }
+
+    .card{
+      background:var(--paper);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+    }
+    .pad{padding:14px}
+
+    .hint{
+      color:var(--sub);
+      font-weight:750;
+      font-size:14px;
+      line-height:1.35;
+      margin:0;
+    }
+
+    /* ===== BUSCA ===== */
+    .searchbox{
+      margin-top:12px;
+      padding:12px;
+      border-radius: var(--r2);
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .searchbox .ico{
+      font-size:18px;
+      opacity:.9;
+      flex:0 0 auto;
+    }
+    .searchbox input{
+      border:0;
+      outline:none;
+      background:transparent;
+      width:100%;
+      font-size:14px;
+      font-weight:750;
+      color:#173626;
+    }
+    .searchbox input::placeholder{color:#6b8576; font-weight:650}
+    .search-actions{
+      display:flex; gap:8px; align-items:center;
+      flex:0 0 auto;
+    }
+    .sbtn{
+      border:1px solid var(--border);
+      background:#fff;
+      padding:9px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:900;
+      color:#183226;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .sbtn:hover{transform:translateY(-1px); box-shadow:0 10px 14px rgba(0,0,0,.08)}
+    .sbtn:active{transform:translateY(0)}
+    .sbtn.danger{
+      border-color:#fecaca;
+      color:var(--danger);
+      background:#fff;
+    }
+
+    .search-results{
+      margin-top:12px;
+      display:none;
+    }
+    .search-results.active{display:block}
+    .result{
+      border:1px solid var(--border);
+      border-radius: var(--r2);
+      padding:12px;
+      background:#fff;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      cursor:pointer;
+      transition:.15s ease;
+      margin-bottom:10px;
+    }
+    .result:hover{transform:translateY(-1px); box-shadow:0 12px 18px rgba(0,0,0,.08)}
+    .r-ico{
+      width:42px;height:42px;
+      border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(31,143,95,.12);
+      border:1px solid rgba(31,143,95,.18);
+      font-size:20px;
+      flex:0 0 auto;
+    }
+    .result strong{display:block; margin-bottom:2px}
+    .result span{display:block; color:var(--sub); font-weight:650; font-size:13px; line-height:1.25}
+    .result mark{
+      background:#ecfdf5;
+      color:#14532d;
+      padding:0 2px;
+      border-radius:4px;
+    }
+    .empty{
+      border:1px dashed var(--border);
+      border-radius: var(--r2);
+      padding:12px;
+      background:#fff;
+      color:var(--sub);
+      font-weight:700;
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    /* ===== GRID BOTÕES ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .tile{
+      background:linear-gradient(180deg, #f8fafc, #ffffff);
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      padding:14px 12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:108px;
+      cursor:pointer;
+      user-select:none;
+      transition:.15s ease;
+    }
+    .tile:hover{ transform:translateY(-1px); box-shadow:0 12px 18px rgba(0,0,0,.08); }
+    .tile:active{ transform:translateY(0px); }
+    .tile .ico{ font-size:30px; }
+    .tile .lbl{
+      text-align:center;
+      font-weight:950;
+      letter-spacing:.02em;
+      color:#1b3a2a;
+      font-size:13px;
+      line-height:1.15;
+      text-transform:uppercase;
+    }
+    .tile.alt{
+      background:linear-gradient(180deg, #ecfdf5, #ffffff);
+      border-color:#bbf7d0;
+    }
+
+    @media (max-width:380px){
+      .grid{gap:10px}
+      .tile{min-height:98px}
+      .tile .ico{font-size:28px}
+      .tile .lbl{font-size:12.5px}
+    }
+
+    /* ===== SECTION VIEW ===== */
+    .section{padding:14px}
+    .section-head{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .section-head h3{margin:0; font-size:18px}
+    .section-head .sub{margin:4px 0 0; color:var(--sub); font-weight:650; font-size:13px}
+
+    .chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; align-items:center}
+    .chip{
+      border:1px solid var(--border);
+      background:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:950;
+      font-size:12px;
+      color:#1b3a2a;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:900;
+      color:#183226;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:.15s ease;
+    }
+
+    .blocks{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width:900px){
+      .blocks{grid-template-columns:1fr}
+    }
+    .block{
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      padding:12px;
+      background:#fff;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:950;
+      background:var(--muted);
+      border:1px solid var(--border);
+      margin-bottom:8px;
+      color:#1b3a2a;
+    }
+    .tag.warn{background:#fff7ed; border-color:#fed7aa; color:var(--warn)}
+    .tag.prot{background:#ecfeff; border-color:#a5f3fc; color:var(--prot)}
+
+    .block ul{margin:0; padding-left:18px}
+    .block li{margin:6px 0; color:#1f3b2c; font-weight:650}
+
+    .legal{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px dashed var(--border);
+      color:var(--sub);
+      font-weight:650;
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .smallnote{
+      color:var(--sub);
+      font-weight:650;
+      font-size:13px;
+      margin-top:10px;
+      line-height:1.35;
+    }
+
+    /* Bottom nav */
+    .bottom-nav{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-top:1px solid var(--border);
+      padding:10px 10px 12px;
+      z-index:40;
+    }
+    .bn-wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      justify-content:space-around;
+      gap:8px;
+    }
+    .bn-btn{
+      flex:1;
+      border:0;
+      background:transparent;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      padding:6px 4px;
+      cursor:pointer;
+      color:#274536;
+      font-weight:900;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      font-size:11px;
+      opacity:.72;
+    }
+    .bn-btn .bni{font-size:20px}
+    .bn-btn.active{
+      opacity:1;
+      color:var(--green);
+    }
+
+    /* PATCH: garantir emojis */
+    .tile .ico,
+    .r-ico,
+    .bn-btn .bni,
+    .shield{
+      font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color","Twemoji Mozilla", sans-serif !important;
+      line-height: 1;
+    }
+
+    @media print{
+      .bottom-nav{display:none !important}
+      body{background:#fff}
+      main{padding:0}
+      .top-hero{display:none}
+      .card{box-shadow:none}
+      .tile,.block,.result{break-inside:avoid}
+      .chips .btn{display:none}
+      .searchbox, .search-results{display:none !important}
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hero" class="top-hero">
+    <div class="hero-row">
+      <div class="hero-left">
+        <div class="shield" aria-hidden="true">🛡️</div>
+        <div class="hero-title">
+          <h1 id="heroTitle">Guia Interativo do RT - CIDASC</h1>
+          <small id="heroSub">ORIENTAÇÕES PARA O COMÉRCIO DE AGROTÓXICOS — SC</small>
+        </div>
+      </div>
+      <div class="badge-cidasc" aria-label="Santa Catarina"></div>
+    </div>
+
+    <p class="hero-desc" id="heroDesc">
+      Este guia apoia a atuação do Responsável Técnico em estabelecimentos que comercializam agrotóxicos em Santa Catarina,
+      organizando as exigências do Decreto Estadual nº 1.331/2017, alterado pelo Decreto nº 1.037/2020, de forma prática,
+      objetiva e segura para consulta.
+    </p>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <!-- HOME -->
+      <section id="screen-home" class="screen active">
+        <div class="card pad">
+          <p class="hint">Selecione uma categoria ou use a busca para localizar qualquer assunto do guia.</p>
+
+          <!-- BUSCA -->
+          <div class="searchbox" role="search" aria-label="Pesquisar no guia">
+            <div class="ico" aria-hidden="true">🔎</div>
+            <input id="searchInput" type="search" placeholder="Pesquisar (ex.: receita, lote, depósito, licença, embalagens, sistema, treinamento, fiscalização…)" autocomplete="off" />
+            <div class="search-actions">
+              <button class="sbtn" id="btnSearch" type="button" title="Pesquisar">Buscar</button>
+              <button class="sbtn danger" id="btnClear" type="button" title="Limpar busca">Limpar</button>
+            </div>
+          </div>
+
+          <div class="search-results" id="searchResults"></div>
+
+          <div class="grid" id="homeGrid"></div>
+
+          <p class="smallnote">
+            Base: Decreto Estadual nº 1.331/2017 (alterado pelo Decreto nº 1.037/2020).<br>
+            Este guia organiza trechos por tema; não substitui o texto oficial.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION DETAIL -->
+      <section id="screen-section" class="screen">
+        <div class="card section">
+          <div class="section-head">
+            <div>
+              <h3 id="secTitle">Título</h3>
+              <div class="sub" id="secSub">Sub</div>
+            </div>
+            <div class="chips">
+              <span class="chip" id="secKey">#</span>
+              <button class="btn" id="btnBack">↩️ Voltar</button>
+              <button class="btn" id="btnPrintSec">🖨️ Imprimir</button>
+            </div>
+          </div>
+
+          <div class="blocks">
+            <div class="block">
+              <div class="tag">📌 O que a lei exige</div>
+              <ul id="lawList"></ul>
+            </div>
+
+            <div class="block">
+              <div class="tag">🧰 Papel do RT (conforme decreto)</div>
+              <ul id="rtList"></ul>
+            </div>
+
+            <div class="block">
+              <div class="tag">🗂️ Registros/Comprovação exigida</div>
+              <ul id="proofList"></ul>
+            </div>
+
+            <div class="block">
+              <div class="tag warn">⚠️ Pontos críticos do decreto</div>
+              <ul id="criticalList"></ul>
+            </div>
+
+            <div class="block" style="grid-column: 1 / -1;">
+              <div class="tag prot">🛡️ Observação prática (sem repetir o decreto)</div>
+              <ul id="noteList"></ul>
+            </div>
+          </div>
+
+          <div class="legal" id="legalBox"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav" aria-label="Navegação">
+    <div class="bn-wrap">
+      <button class="bn-btn active" id="navHome" type="button">
+        <div class="bni">🏠</div>
+        <div>Início</div>
+      </button>
+      <button class="bn-btn" id="navPrint" type="button">
+        <div class="bni">🖨️</div>
+        <div>Imprimir</div>
+      </button>
+      <button class="bn-btn" id="navTop" type="button">
+        <div class="bni">⬆️</div>
+        <div>Topo</div>
+      </button>
+    </div>
+  </nav>
+
+<script>
+  /**
+   * Mantidas as informações de conteúdo (estrutura por tema e sem duplicação).
+   * Ajustes implementados:
+   * 1) Cabeçalho (hero) com o texto fornecido.
+   * 2) Busca global na tela inicial (pesquisa em títulos/subtítulos + listas de cada seção).
+   */
+
+  const SECTIONS = [
+    {
+      key:"registro",
+      icon:"🧾",
+      title:"Registro & Documentos",
+      subtitle:"Regras de registro/renovação e documentação do estabelecimento na CIDASC.",
+      law:[
+        "As atividades com agrotóxicos e afins (produção, manipulação, fracionamento, importação/exportação, armazenamento, comercialização e serviços fitossanitários) dependem de registro no órgão estadual competente (CIDASC).",
+        "O registro é específico por estabelecimento e tem renovação periódica conforme o decreto.",
+        "Alterações relevantes na documentação/informações do registro devem ser comunicadas à CIDASC dentro do prazo previsto no decreto.",
+        "Encerramento da atividade deve ser formalmente comunicado à CIDASC.",
+        "A atividade deve ocorrer sob responsabilidade técnica de profissional legalmente habilitado."
+      ],
+      rt:[
+        "Atuar como responsável técnico regularmente vinculado ao estabelecimento, conforme exigência do decreto.",
+        "Manter-se atualizado quanto às normas aplicáveis relacionadas ao comércio/armazenamento e orientar a empresa quanto ao cumprimento.",
+        "Formalizar (conforme decreto) situações de desligamento/baixa de responsabilidade técnica."
+      ],
+      proof:[
+        "Certificado/registro do estabelecimento e documentos do processo de registro/renovação disponíveis.",
+        "Comprovação formal de comunicações obrigatórias à CIDASC (quando aplicável)."
+      ],
+      critical:[
+        "Registro vencido/cancelado ou com informações desatualizadas.",
+        "Mudança de RT/atividade sem comunicação formal nos prazos."
+      ],
+      note:[
+        "Use este tema apenas para ‘status do estabelecimento’ (registro/renovação/alterações). Itens de depósito, receita, sistema e embalagens ficam nos seus próprios botões."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: regras de registro/renovação/comunicações e responsabilidade técnica (dispositivos iniciais do decreto sobre registro e requisitos)."
+      ]
+    },
+
+    {
+      key:"armazenamento",
+      icon:"📦",
+      title:"Armazenamento & Depósito",
+      subtitle:"Regras do depósito licenciado e vedações de armazenamento/comercialização no estoque.",
+      law:[
+        "O armazenamento deve seguir orientações técnicas do titular do registro e disposições legais vigentes.",
+        "É vedada exposição/armazenamento fora do depósito licenciado (quando o decreto assim estabelece).",
+        "O depósito deve ter características construtivas e de segurança compatíveis, conforme exigências do decreto.",
+        "Devem ser comunicados sinistros relevantes (incêndio, inundação, contaminação ambiental, roubo/desvios) conforme procedimentos do decreto.",
+        "É vedado armazenar produtos em condições proibidas: sem rótulo/bula; com rótulo/bula adulterados/danificados/incompletos; embalagem danificada; validade vencida; sem registro federal; sem cadastro estadual (quando exigido); lacre violado (para PJ comerciante, quando aplicável)."
+      ],
+      rt:[
+        "Registrar no Livro do RT as condições de embalagem/rotulagem/armazenamento/validade e ocorrências relevantes.",
+        "Orientar tecnicamente a empresa quando houver não conformidade no estoque/depósito.",
+        "Registrar sinistros e providências no Livro, quando aplicável."
+      ],
+      proof:[
+        "Livro do RT com registros sobre condições do armazenamento e orientações.",
+        "Evidências documentais internas (comunicações e providências em sinistros, quando existirem)."
+      ],
+      critical:[
+        "Produtos vencidos, sem rótulo/bula, com embalagem danificada ou com lacre violado no estoque.",
+        "Depósito inadequado/fora do licenciamento aplicável.",
+        "Sinistro sem registro e sem comunicação quando exigida."
+      ],
+      note:[
+        "Este botão não trata de receita nem de sistema: aqui é depósito/estoque e vedações do armazenamento."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos de armazenamento, depósito e vedações (capítulo/arts. específicos de armazenamento)."
+      ]
+    },
+
+    {
+      key:"receita",
+      icon:"🧾",
+      title:"Receita Agronômica & Venda",
+      subtitle:"Condição para comercializar/prestar serviço e requisitos centrais ligados à receita e à NF.",
+      law:[
+        "A comercialização ou prestação de serviços fitossanitários ao usuário ocorre mediante receita agronômica quando exigida pelo decreto.",
+        "A nota fiscal deve conter informações exigidas pelo decreto (ex.: número da receita e número do lote de fabricação, quando aplicável).",
+        "Há hipóteses de dispensa de receita na venda para determinados destinatários registrados (conforme decreto), com exigências próprias na NF.",
+        "É vedada comercialização a estabelecimentos/armazenadores/prestadores não registrados, quando o decreto assim determina.",
+        "A receita possui conteúdo mínimo obrigatório (diagnóstico, recomendação técnica, orientações de segurança e identificação do profissional), conforme o decreto."
+      ],
+      rt:[
+        "Orientar conforme as receitas apresentadas ou prescritas no estabelecimento.",
+        "Não compactuar com uso indevido/ilegal nem com falsos diagnósticos (conduta expressa do decreto).",
+        "Planejar e supervisionar rotinas de venda e orientação técnica relacionadas à receita."
+      ],
+      proof:[
+        "Registros no Livro do RT sobre orientações técnicas em casos críticos (ex.: recusa, inconformidade relevante, reincidência).",
+        "Evidências de supervisão/orientação técnica de rotinas (quando houver)."
+      ],
+      critical:[
+        "Venda sem receita quando exigida.",
+        "Receita sem conteúdo mínimo ou com diagnóstico incongruente, sem orientação registrada quando necessário.",
+        "NF sem campos obrigatórios nas situações previstas."
+      ],
+      note:[
+        "Este botão concentra apenas receita/venda/NF. Sistema de estoque e guarda de documentos ficam no botão ‘Sistema & Rastreamento’."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos sobre receita agronômica, condição de venda/serviço e requisitos de NF."
+      ]
+    },
+
+    {
+      key:"livro",
+      icon:"📘",
+      title:"Livro do RT & Presença Técnica",
+      subtitle:"Livro de Acompanhamento Técnico, visita mínima e registros mínimos atribuídos ao RT.",
+      law:[
+        "O Livro de Acompanhamento Técnico é obrigatório, paginado, mantido no estabelecimento e preenchido pelo RT.",
+        "O decreto estabelece registros mínimos no Livro (condições de embalagem/rotulagem/armazenamento/validade; sinistros/ocorrências; validade do licenciamento ambiental; orientações técnicas).",
+        "O decreto define periodicidade mínima de visita do RT (visita semanal) e forma de comprovação por registros e assinaturas."
+      ],
+      rt:[
+        "Manter o Livro atualizado com o conteúdo mínimo previsto no decreto.",
+        "Realizar a visita mínima e comprovar por registros consistentes no Livro.",
+        "Planejar e supervisionar atividades técnicas relacionadas ao armazenamento e comercialização."
+      ],
+      proof:[
+        "Livro com sequência lógica (constatação → orientação → providência indicada → data/assinatura).",
+        "Evidência de periodicidade mínima (sem lacunas incompatíveis)."
+      ],
+      critical:[
+        "Livro ‘de assinatura’ sem conteúdo técnico.",
+        "Ausência de visita semanal ou registros que não comprovam atuação."
+      ],
+      note:[
+        "Aqui fica tudo que é ‘prova de atuação do RT’. Não repetir regras de depósito, receita, sistema, embalagens."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos que definem Livro do RT e atribuições/visitas."
+      ]
+    },
+
+    {
+      key:"treinamento",
+      icon:"👷",
+      title:"Treinamento de Funcionários",
+      subtitle:"Treinamento periódico e exigência de anexar lista de presença e conteúdo ao Livro.",
+      law:[
+        "O decreto estabelece que o RT deve planejar e realizar treinamentos periódicos aos funcionários (e aplicadores, quando aplicável) sobre riscos, manuseio/preparo/aplicação e uso correto de EPI.",
+        "Lista de presença e conteúdo programático devem ser anexados ao Livro do RT (conforme decreto)."
+      ],
+      rt:[
+        "Planejar treinamentos periódicos e garantir registro/documentação no Livro.",
+        "Supervisionar a adoção de práticas seguras relacionadas ao manuseio e EPI, dentro do escopo do decreto."
+      ],
+      proof:[
+        "Lista de presença assinada anexada ao Livro.",
+        "Conteúdo programático (roteiro, tópicos, material) anexado ao Livro."
+      ],
+      critical:[
+        "Treinamento apenas verbal (sem evidência).",
+        "Ausência de anexos no Livro."
+      ],
+      note:[
+        "Este botão é somente treinamento. O Livro como prova geral fica no botão ‘Livro do RT’. Aqui é a obrigação específica de treinar e anexar."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: inciso/dispositivo de treinamento do RT e anexos ao Livro."
+      ]
+    },
+
+    {
+      key:"sistema",
+      icon:"🖥️",
+      title:"Sistema & Rastreamento",
+      subtitle:"Uso do sistema informatizado e prazos/guarda documental (quando previstos no decreto).",
+      law:[
+        "Armazenador/comerciante/prestador deve utilizar o sistema informatizado disponibilizado pela CIDASC para controle, conforme decreto.",
+        "O decreto fixa prazo semanal para atualização de entradas e saídas no sistema (conforme regras aplicáveis).",
+        "Há prazo de guarda e disponibilidade de documentos para fiscalização conforme decreto (ex.: receitas e documentos correlatos, quando previstos)."
+      ],
+      rt:[
+        "Supervisionar e orientar a empresa sobre cumprimento de prazos e consistência do controle, no limite de suas atribuições.",
+        "Registrar no Livro do RT orientações técnicas quando identificar não conformidade relevante/reiterada."
+      ],
+      proof:[
+        "Registros no Livro do RT sobre orientações e não conformidades relevantes encontradas no controle.",
+        "Organização e prontidão documental para apresentação à fiscalização."
+      ],
+      critical:[
+        "Atraso sistemático nas atualizações obrigatórias.",
+        "Documentos indisponíveis no prazo de guarda previsto."
+      ],
+      note:[
+        "Aqui é ‘controle e evidência’ (sistema + guarda). Receita/NF não entra aqui; depósito também não."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos do sistema informatizado e guarda/disponibilidade documental."
+      ]
+    },
+
+    {
+      key:"embalagens",
+      icon:"♻️",
+      title:"Embalagens Vazias",
+      subtitle:"Devolução, recebimento e controle no comércio conforme regras do decreto.",
+      law:[
+        "É vedada a reutilização/comercialização/doação de embalagens vazias de agrotóxicos e afins.",
+        "O estabelecimento deve informar em destaque na NF o endereço para devolução e comunicar alterações conforme decreto.",
+        "O estabelecimento deve manter controle de quantidades e tipos de embalagens devolvidas, disponível à fiscalização, conforme decreto.",
+        "As unidades de recebimento fornecem comprovante e há deveres de controle e informação conforme o decreto."
+      ],
+      rt:[
+        "Orientar e supervisionar, no escopo do RT, as rotinas relacionadas à informação na NF e controle de devolução.",
+        "Registrar no Livro do RT orientações técnicas e não conformidades relevantes relacionadas às embalagens."
+      ],
+      proof:[
+        "Registros no Livro do RT quando houver orientação/correção necessária.",
+        "Controle interno de devolução disponível (conforme exigência do decreto)."
+      ],
+      critical:[
+        "NF sem endereço de devolução em destaque.",
+        "Ausência de controle de devolução disponível."
+      ],
+      note:[
+        "Este tema não trata de depósito de produto (isso está em ‘Armazenamento & Depósito’). Aqui é fluxo/controle de embalagem vazia."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos de embalagens vazias (devolução/controle/NF)."
+      ]
+    },
+
+    {
+      key:"fiscalizacao",
+      icon:"🕵️",
+      title:"Fiscalização",
+      subtitle:"Objeto de fiscalização, acesso do fiscal e dever de atendimento às notificações.",
+      law:[
+        "O decreto define como objeto de inspeção/controle/fiscalização: produção, transporte, armazenamento, comercialização, uso, rotulagem, destinação final, receitas e demais etapas previstas.",
+        "O fiscal tem livre acesso aos locais e pode adotar medidas previstas no decreto (lavratura de termos, interdição e apreensão conforme hipóteses).",
+        "Há dever de atendimento às notificações no prazo estabelecido pelo órgão fiscalizador (conforme decreto)."
+      ],
+      rt:[
+        "Manter o Livro do RT e evidências sob organização e prontidão, dentro do seu escopo.",
+        "Registrar orientações e providências adotadas após fiscalização (quando houver exigências/correções), no Livro."
+      ],
+      proof:[
+        "Livro do RT atualizado e disponível.",
+        "Registros de providências e orientações técnicas após fiscalizações/notificações, quando aplicável."
+      ],
+      critical:[
+        "Não atendimento de notificação no prazo.",
+        "Ausência de registros de providências após fiscalização."
+      ],
+      note:[
+        "Fiscalização é ‘como o Estado age’ e ‘o que você precisa ter pronto’. Penalidades ficam no botão ‘Infrações & Penalidades’."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: capítulo/dispositivos de fiscalização (inclui definição de escopo e poderes)."
+      ]
+    },
+
+    {
+      key:"penalidades",
+      icon:"⛔",
+      title:"Infrações & Penalidades",
+      subtitle:"Conceito de infração, processo administrativo, medidas cautelares e penalidades.",
+      law:[
+        "Infração é ação ou omissão que viole o decreto e normas pertinentes, apurada em processo administrativo com auto de infração e garantia de defesa.",
+        "O decreto prevê medidas cautelares aplicáveis no ato da fiscalização (apreensão, interdição e outras conforme hipóteses).",
+        "O decreto prevê penalidades administrativas (advertência, multa e outras previstas), com critérios para gradação e reincidência.",
+        "Há regras específicas de advertência, classificação de gravidade e cálculo/condições de multa, conforme o decreto."
+      ],
+      rt:[
+        "Cumprir as atribuições do RT previstas no decreto (especialmente: orientar, supervisionar, treinar e registrar) para reduzir exposição por omissão.",
+        "Manter evidências (Livro e anexos) coerentes para defesa técnica quando necessário."
+      ],
+      proof:[
+        "Livro do RT consistente como principal prova de atuação.",
+        "Documentos anexos (treinamentos, comunicações formais, etc.) quando aplicável."
+      ],
+      critical:[
+        "A omissão (sem registro) é o fator que mais expõe o RT em processo administrativo.",
+        "Reincidências sem registro de reiteração de orientação fragilizam a defesa."
+      ],
+      note:[
+        "Aqui é o ‘regime sancionador’. Não repetimos regras operacionais (depósito, receita, sistema, embalagens)."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivos de infrações, medidas cautelares e penalidades (processo e multas)."
+      ]
+    },
+
+    {
+      key:"responsabilidades",
+      icon:"🧠",
+      title:"Responsabilidades",
+      subtitle:"Responsabilidade administrativa/civil/penal conforme o decreto e quem pode ser alcançado.",
+      law:[
+        "O decreto estabelece que responsabilidades por danos à saúde e ao meio ambiente, em decorrência de descumprimento, podem recair sobre diferentes agentes (titular do registro, fabricante, comerciante, armazenador, usuário, prestador e profissional responsável), conforme o caso.",
+        "O decreto também prevê responsabilização de quem concorre para a infração, obtém vantagem dela ou remove produtos apreendidos/viola interdição, conforme hipóteses."
+      ],
+      rt:[
+        "Atuar estritamente dentro das atribuições do RT previstas no decreto, especialmente: orientar, supervisionar, treinar e registrar.",
+        "Evitar omissão: quando identificar risco/inconformidade relevante, orientar e registrar no Livro."
+      ],
+      proof:[
+        "Livro do RT com registro de orientações e constatações relevantes.",
+        "Registros formais de desligamento/baixa quando aplicável (conforme decreto)."
+      ],
+      critical:[
+        "A responsabilização do RT tende a crescer quando há omissão ou ‘ciência sem ação’ (sem registro)."
+      ],
+      note:[
+        "Este botão não lista penalidades (isso está em ‘Infrações & Penalidades’). Aqui é ‘quem pode responder’ e em quais linhas gerais."
+      ],
+      legalRefs:[
+        "Decreto SC 1.331/2017: dispositivo de responsabilidades (administrativa/civil/penal) e hipóteses associadas."
+      ]
+    },
+
+    {
+      key:"base",
+      icon:"ℹ️",
+      title:"Base legal & Escopo",
+      subtitle:"Como usar o guia e o que foi colocado em cada botão (sem duplicar).",
+      law:[
+        "Este guia organiza por tema os pontos relevantes do Decreto Estadual nº 1.331/2017 (alterado pelo Decreto nº 1.037/2020).",
+        "Não substitui a leitura do texto oficial nem normas correlatas."
+      ],
+      rt:[
+        "O RT usa o guia para consulta rápida e para lembrar onde o decreto coloca obrigações do estabelecimento e atribuições do RT.",
+        "Quando houver dúvida jurídica/interpretativa, recomenda-se consultar o texto oficial e orientação institucional."
+      ],
+      proof:[
+        "Sugestão operacional: salvar/imprimir em PDF para uso offline."
+      ],
+      critical:[
+        "Evitar ‘copiar e colar’ o mesmo item em múltiplos botões: cada tema aqui é único."
+      ],
+      note:[
+        "Mapa de onde fica cada assunto:",
+        "• Registro/renovação → ‘Registro & Documentos’",
+        "• Depósito/estoque/vedações → ‘Armazenamento & Depósito’",
+        "• Receita/NF/condição de venda → ‘Receita Agronômica & Venda’",
+        "• Livro/visita mínima → ‘Livro do RT & Presença Técnica’",
+        "• Treinamentos → ‘Treinamento de Funcionários’",
+        "• Sistema/guarda documental → ‘Sistema & Rastreamento’",
+        "• Embalagens vazias → ‘Embalagens Vazias’",
+        "• Fiscalização → ‘Fiscalização’",
+        "• Infrações/multas/medidas → ‘Infrações & Penalidades’",
+        "• Responsabilidades → ‘Responsabilidades’"
+      ],
+      legalRefs:[
+        "Decreto Estadual nº 1.331/2017 (SC) e Decreto nº 1.037/2020 (alterações)."
+      ]
+    }
+  ];
+
+  const HOME_BUTTONS = [
+    {key:"registro",      label:"REGISTRO &\nDOCUMENTOS", icon:"🧾"},
+    {key:"armazenamento", label:"ARMAZENAMENTO &\nDEPÓSITO", icon:"📦"},
+    {key:"receita",       label:"RECEITA &\nVENDA", icon:"🧾", alt:true},
+    {key:"livro",         label:"LIVRO DO RT &\nPRESENÇA", icon:"📘"},
+    {key:"treinamento",   label:"TREINAMENTO\nFUNCIONÁRIOS", icon:"👷"},
+    {key:"sistema",       label:"SISTEMA &\nRASTREAMENTO", icon:"🖥️", alt:true},
+    {key:"embalagens",    label:"EMBALAGENS\nVAZIAS", icon:"♻️"},
+    {key:"fiscalizacao",  label:"FISCALIZAÇÃO", icon:"🕵️", alt:true},
+    {key:"penalidades",   label:"INFRAÇÕES &\nPENALIDADES", icon:"⛔"},
+    {key:"responsabilidades", label:"RESPONSAB.\nNO DECRETO", icon:"🧠", alt:true},
+    {key:"base",          label:"BASE LEGAL\n& ESCOPO", icon:"ℹ️"}
+  ];
+
+  /* Navegação */
+  const screens = {
+    home: document.getElementById("screen-home"),
+    section: document.getElementById("screen-section"),
+  };
+
+  const navHome  = document.getElementById("navHome");
+  const navPrint = document.getElementById("navPrint");
+  const navTop   = document.getElementById("navTop");
+
+  function setNavActive(which){
+    [navHome, navPrint, navTop].forEach(b=>b.classList.remove("active"));
+    if(which==="home") navHome.classList.add("active");
+  }
+
+  function setHero(mode){
+    // hero fixo com o texto fornecido; não alterna por tela.
+    // Mantido por fidelidade ao pedido do usuário.
+    return mode;
+  }
+
+  function showScreen(name){
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+    setHero(name);
+    setNavActive(name);
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+
+  /* HOME render */
+  const homeGrid = document.getElementById("homeGrid");
+  function renderHome(){
+    homeGrid.innerHTML = "";
+    HOME_BUTTONS.forEach(btn=>{
+      const div = document.createElement("div");
+      div.className = "tile" + (btn.alt ? " alt" : "");
+      div.innerHTML = `
+        <div class="ico" aria-hidden="true">${btn.icon}</div>
+        <div class="lbl">${escapeHtml(btn.label).replaceAll("\n","<br>")}</div>
+      `;
+      div.addEventListener("click", ()=> openSection(btn.key));
+      homeGrid.appendChild(div);
+    });
+  }
+
+  /* SECTION view */
+  const secTitle = document.getElementById("secTitle");
+  const secSub = document.getElementById("secSub");
+  const secKey = document.getElementById("secKey");
+  const legalBox = document.getElementById("legalBox");
+
+  const lists = {
+    law: document.getElementById("lawList"),
+    rt: document.getElementById("rtList"),
+    proof: document.getElementById("proofList"),
+    critical: document.getElementById("criticalList"),
+    note: document.getElementById("noteList"),
+  };
+
+  function fillList(el, items){
+    el.innerHTML = "";
+    (items || []).forEach(t => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      el.appendChild(li);
+    });
+  }
+
+  function openSection(key){
+    const sec = SECTIONS.find(s => s.key === key);
+    if(!sec) return;
+
+    secTitle.textContent = `${sec.icon} ${sec.title}`;
+    secSub.textContent = sec.subtitle;
+    secKey.textContent = `#${sec.key}`;
+
+    fillList(lists.law, sec.law);
+    fillList(lists.rt, sec.rt);
+    fillList(lists.proof, sec.proof);
+    fillList(lists.critical, sec.critical);
+    fillList(lists.note, sec.note);
+
+    const refs = (sec.legalRefs || []);
+    legalBox.innerHTML = refs.length
+      ? `<strong>Base legal (referências):</strong><br>• ${refs.map(r => escapeHtml(r)).join("<br>• ")}`
+      : `<strong>Base legal:</strong> Decreto Estadual nº 1.331/2017 (alterado pelo Decreto nº 1.037/2020).`;
+
+    showScreen("section");
+  }
+
+  /* ===== BUSCA GLOBAL ===== */
+  const searchInput = document.getElementById("searchInput");
+  const btnSearch = document.getElementById("btnSearch");
+  const btnClear = document.getElementById("btnClear");
+  const searchResults = document.getElementById("searchResults");
+
+  function normalize(s){
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function sectionToText(sec){
+    const parts = [
+      sec.title, sec.subtitle,
+      ...(sec.law||[]),
+      ...(sec.rt||[]),
+      ...(sec.proof||[]),
+      ...(sec.critical||[]),
+      ...(sec.note||[]),
+      ...(sec.legalRefs||[])
+    ];
+    return normalize(parts.join(" | "));
+  }
+
+  const INDEX = SECTIONS.map(sec => ({
+    key: sec.key,
+    icon: sec.icon,
+    title: sec.title,
+    subtitle: sec.subtitle,
+    text: sectionToText(sec)
+  }));
+
+  function highlightSnippet(originalText, queryNorm){
+    // cria um snippet simples, com marcação, respeitando texto original (sem normalizar no display)
+    // estratégia: tenta achar termo em versão normalizada e recorta em torno dele
+    const orig = String(originalText || "");
+    const origNorm = normalize(orig);
+    const i = origNorm.indexOf(queryNorm);
+    if(i < 0){
+      const cut = orig.length > 120 ? (orig.slice(0,117) + "…") : orig;
+      return escapeHtml(cut);
+    }
+    const start = Math.max(0, i - 45);
+    const end = Math.min(orig.length, i + 75);
+    const snippet = orig.slice(start, end);
+    // marcação aproximada (não perfeita com acentos), mas funciona para consulta
+    // marca em versão normalizada é complexo; então marca o termo sem acento se existir igual no snippet
+    // fallback: apenas mostra snippet
+    return escapeHtml((start>0 ? "…" : "") + snippet + (end<orig.length ? "…" : ""));
+  }
+
+  function renderSearchResults(qRaw){
+    const q = normalize(qRaw).trim();
+    if(!q){
+      searchResults.classList.remove("active");
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    const matches = INDEX
+      .map(item => {
+        const pos = item.text.indexOf(q);
+        return { ...item, pos };
+      })
+      .filter(item => item.pos >= 0)
+      .sort((a,b) => a.pos - b.pos)
+      .slice(0, 20);
+
+    searchResults.classList.add("active");
+    searchResults.innerHTML = "";
+
+    if(matches.length === 0){
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = `Nenhum resultado para <strong>${escapeHtml(qRaw)}</strong>. Tente outro termo (ex.: “lote”, “licença”, “Livro”, “treinamento”, “embalagens”, “fiscalização”).`;
+      searchResults.appendChild(empty);
+      return;
+    }
+
+    matches.forEach(m => {
+      const sec = SECTIONS.find(s => s.key === m.key);
+      const row = document.createElement("div");
+      row.className = "result";
+      const subtitle = sec ? sec.subtitle : m.subtitle;
+
+      // snippet: usa subtitle como principal
+      const snippet = highlightSnippet(subtitle, normalize(qRaw).trim());
+
+      row.innerHTML = `
+        <div class="r-ico" aria-hidden="true">${m.icon}</div>
+        <div>
+          <strong>${escapeHtml(m.title)}</strong>
+          <span>${snippet}</span>
+        </div>
+      `;
+      row.addEventListener("click", () => openSection(m.key));
+      searchResults.appendChild(row);
+    });
+  }
+
+  function doSearch(){
+    renderSearchResults(searchInput.value);
+  }
+
+  btnSearch.addEventListener("click", doSearch);
+  btnClear.addEventListener("click", () => {
+    searchInput.value = "";
+    searchResults.classList.remove("active");
+    searchResults.innerHTML = "";
+    searchInput.focus();
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if(e.key === "Enter"){
+      e.preventDefault();
+      doSearch();
+    }
+    if(e.key === "Escape"){
+      searchInput.value = "";
+      searchResults.classList.remove("active");
+      searchResults.innerHTML = "";
+    }
+  });
+
+  // busca “ao digitar” (leve)
+  searchInput.addEventListener("input", debounce(() => {
+    const v = searchInput.value.trim();
+    if(v.length >= 3) renderSearchResults(v);
+    if(v.length === 0){
+      searchResults.classList.remove("active");
+      searchResults.innerHTML = "";
+    }
+  }, 180));
+
+  /* Bottom nav */
+  navHome.addEventListener("click", ()=> showScreen("home"));
+  navPrint.addEventListener("click", ()=> window.print());
+  navTop.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
+
+  /* Buttons */
+  document.getElementById("btnPrintSec").addEventListener("click", () => window.print());
+  document.getElementById("btnBack").addEventListener("click", () => showScreen("home"));
+
+  /* Init */
+  renderHome();
+
+  /* Utils */
+  function debounce(fn, ms){
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(()=> fn.apply(null,args), ms); };
+  }
+  function escapeHtml(s){
+    return String(s)
+      .replaceAll("&","&amp;").replaceAll("<","&lt;")
+      .replaceAll(">","&gt;").replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+</script>
+</body>
+</html>
