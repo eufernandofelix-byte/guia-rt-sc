@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#137044" />
+  <title>Preview — BeAgro Experience</title>
+  <link rel="manifest" href="/public/manifest.webmanifest" />
+  <style>
+    :root{--agro-50:#eef8f0;--agro-100:#d8f0dd;--agro-500:#28a463;--agro-700:#137044;--agro-900:#0f3528;--bg:#f7faf7;--text:#0f3528;--muted:#64748b;--shadow:0 18px 60px rgba(15,53,40,.14)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;background:radial-gradient(circle at top left,rgba(40,164,99,.18),transparent 30rem),linear-gradient(180deg,#fbfdfb 0%,var(--bg) 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .app{max-width:32rem;min-height:100vh;margin:0 auto;padding:1rem 1rem 7.5rem}.top{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:1rem 1rem .75rem;background:rgba(255,255,255,.72);backdrop-filter:blur(22px)}
+    .hero{border-radius:2rem;background:var(--agro-900);color:#fff;padding:1rem;box-shadow:var(--shadow)}.row{display:flex;justify-content:space-between;gap:.75rem;align-items:start}.kicker{margin:0;color:var(--agro-100);font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase}.hero h1{margin:.25rem 0 0;font-size:1.25rem}.hero p{margin:.75rem 0 0;color:#eef8f0;font-size:.9rem;line-height:1.45}.badge{display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:rgba(255,255,255,.14);font-size:1.5rem}.bar{height:.75rem;margin-top:1rem;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}.fill{height:100%;width:0;border-radius:999px;background:#fff;transition:width .35s ease}.stats{display:flex;justify-content:space-between;margin-top:.5rem;color:var(--agro-100);font-size:.72rem}
+    .card{min-height:58vh;margin-top:1rem;border:1px solid #fff;border-radius:2rem;background:rgba(255,255,255,.88);box-shadow:var(--shadow);padding:1.25rem;animation:enter .28s ease both}.card h2{margin:.75rem 0 0;font-size:2rem;line-height:1.05;letter-spacing:-.04em}.body{margin:1rem 0 0;color:var(--muted);font-size:1rem;line-height:1.7}.media{margin-top:1.5rem;border-radius:1.5rem;overflow:hidden;background:var(--agro-50);padding:1rem}.media img{display:block;width:100%;height:auto}.video{margin-top:1.5rem;border-radius:1.5rem;overflow:hidden;background:#000;box-shadow:var(--shadow)}.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.doc{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;padding:1rem;border:1px solid var(--agro-100);border-radius:1.5rem;background:var(--agro-50);color:var(--agro-900);font-weight:800;text-decoration:none}.quiz{display:grid;gap:.75rem;margin-top:1.5rem}.quiz button{width:100%;border:1px solid #e2e8f0;border-radius:1rem;background:#fff;padding:1rem;color:#334155;font-weight:750;text-align:left}.quiz button.correct{border-color:var(--agro-500);background:var(--agro-50);color:var(--agro-900)}.quiz button.wrong{border-color:#fca5a5;background:#fef2f2;color:#7f1d1d}.explain{margin:0;padding:1rem;border-radius:1rem;background:#f8fafc;color:#475569;font-size:.9rem;line-height:1.5}.nav{position:fixed;inset:auto 0 0;max-width:32rem;margin:0 auto;padding:.75rem 1rem max(1rem,env(safe-area-inset-bottom));border-top:1px solid #e2e8f0;background:rgba(255,255,255,.86);backdrop-filter:blur(22px)}.nav div{display:grid;grid-template-columns:.8fr 1.2fr;gap:.75rem}.nav button{border-radius:1rem;padding:1rem;border:1px solid #e2e8f0;font-weight:900}.back{background:#fff;color:#475569}.back:disabled{opacity:.4}.next{background:var(--agro-700);color:#fff;box-shadow:var(--shadow)}.error{margin-top:1rem;border-radius:1rem;background:#fff7ed;color:#9a3412;padding:1rem;line-height:1.5}@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top"><section class="hero"><div class="row"><div><p class="kicker" id="brand">BeAgro Experience</p><h1>Aprenda no ritmo do campo</h1></div><div class="badge">🌱</div></div><p id="subtitle">Carregando conteúdo JSON...</p><div class="bar"><div class="fill" id="fill"></div></div><div class="stats"><span id="percent">0% concluído</span><span id="seen">0/0 telas vistas</span></div></section></header>
+    <section id="screen"></section>
+  </main>
+  <nav class="nav"><div><button class="back" id="back">Voltar</button><button class="next" id="next">Continuar</button></div></nav>
+  <script>
+    const KEY = "beagro-preview-progress";
+    let slides = [], journey = {}, state = JSON.parse(localStorage.getItem(KEY) || '{"currentSlide":0,"completedSlides":[],"quizAnswers":{}}');
+    const $ = (id) => document.getElementById(id);
+    async function start(){
+      try{
+        const res = await fetch('/src/content/journey.json');
+        journey = await res.json();
+        slides = journey.modules.flatMap((module) => module.slides.map((slide) => ({...slide,moduleTitle:module.title})));
+        state.currentSlide = Math.min(state.currentSlide || 0, slides.length - 1);
+        render();
+      }catch(error){
+        $('screen').innerHTML = '<div class="error"><strong>Não foi possível carregar o JSON.</strong><br>Execute o preview a partir da raiz do repositório com <code>python3 -m http.server 4173</code> e abra <code>http://localhost:4173/preview/</code>.</div>';
+      }
+    }
+    function save(){localStorage.setItem(KEY, JSON.stringify(state));}
+    function render(){
+      const current = slides[state.currentSlide];
+      const completed = new Set(state.completedSlides || []);
+      const percent = Math.round(((state.currentSlide + 1) / slides.length) * 100);
+      $('brand').textContent = journey.brand;
+      $('subtitle').textContent = journey.subtitle;
+      $('fill').style.width = percent + '%';
+      $('percent').textContent = percent + '% concluído';
+      $('seen').textContent = completed.size + '/' + slides.length + ' telas vistas';
+      $('back').disabled = state.currentSlide === 0;
+      $('next').textContent = state.currentSlide === slides.length - 1 ? 'Revisar jornada' : 'Continuar';
+      let html = `<article class="card"><p class="kicker">${current.kicker}</p><h2>${current.title}</h2><p class="body">${current.body}</p>`;
+      if(current.image) html += `<div class="media"><img src="${current.image}" alt="Ilustração do módulo"></div>`;
+      if(current.videoUrl) html += `<div class="video"><iframe src="${current.videoUrl}" title="${current.title}" allowfullscreen></iframe></div>`;
+      if(current.document) html += `<a class="doc" href="${current.document.url}" target="_blank"><span>📄 ${current.document.label}</span><span>↗</span></a>`;
+      if(current.quiz){
+        const picked = state.quizAnswers[current.id];
+        html += '<div class="quiz">' + current.quiz.options.map((option, index) => {
+          const klass = picked === index ? (current.quiz.answer === index ? 'correct' : 'wrong') : '';
+          return `<button class="${klass}" data-answer="${index}">${option}</button>`;
+        }).join('') + (picked !== undefined ? `<p class="explain">${current.quiz.explanation}</p>` : '') + '</div>';
+      }
+      $('screen').innerHTML = html + '</article>';
+      document.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {state.quizAnswers[current.id] = Number(button.dataset.answer); completed.add(current.id); state.completedSlides = [...completed]; save(); render();}));
+      save();
+    }
+    $('back').addEventListener('click', () => {state.currentSlide = Math.max(0, state.currentSlide - 1); render();});
+    $('next').addEventListener('click', () => {const current = slides[state.currentSlide]; state.completedSlides = [...new Set([...(state.completedSlides || []), current.id])]; state.currentSlide = state.currentSlide === slides.length - 1 ? 0 : state.currentSlide + 1; render();});
+    start();
+  </script>
+</body>
+</html>

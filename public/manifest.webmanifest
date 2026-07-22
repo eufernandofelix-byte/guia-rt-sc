@@ -1,0 +1,12 @@
+{
+  "name": "BeAgro Experience",
+  "short_name": "BeAgro",
+  "description": "Jornada interativa mobile-first de aprendizagem agro.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7faf7",
+  "theme_color": "#137044",
+  "orientation": "portrait",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

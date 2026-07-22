@@ -1,0 +1,79 @@
+{
+  "brand": "BeAgro Experience",
+  "subtitle": "Aprenda em microtelas, pratique e avance no seu ritmo.",
+  "modules": [
+    {
+      "id": "boas-vindas",
+      "title": "Comece pela missão",
+      "slides": [
+        {
+          "id": "s1",
+          "type": "idea",
+          "kicker": "Boas-vindas",
+          "title": "Uma jornada, uma ideia por vez.",
+          "body": "A BeAgro Experience transforma conteúdos extensos em passos curtos, visuais e acionáveis para você aprender pelo smartphone.",
+          "image": "/media/field.svg"
+        },
+        {
+          "id": "s2",
+          "type": "video",
+          "kicker": "Assista",
+          "title": "Contexto antes da prática.",
+          "body": "Vídeos curtos podem abrir cada módulo para conectar a teoria com situações reais de campo.",
+          "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        }
+      ]
+    },
+    {
+      "id": "rotina",
+      "title": "Rotina inteligente",
+      "slides": [
+        {
+          "id": "s3",
+          "type": "idea",
+          "kicker": "Diagnóstico",
+          "title": "Decisões melhores nascem de dados simples.",
+          "body": "Registre observações, riscos e evidências. A consistência da rotina reduz retrabalho e melhora recomendações técnicas.",
+          "image": "/media/dashboard.svg"
+        },
+        {
+          "id": "s4",
+          "type": "document",
+          "kicker": "Material",
+          "title": "Abra documentos quando precisar aprofundar.",
+          "body": "O app aceita PDFs, checklists e referências clicáveis sem quebrar o fluxo da aprendizagem.",
+          "document": { "label": "Baixar checklist de visita", "url": "/docs/checklist-beagro.txt" }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Teste rápido",
+      "slides": [
+        {
+          "id": "s5",
+          "type": "quiz",
+          "kicker": "Quiz",
+          "title": "Qual prática fortalece uma recomendação técnica?",
+          "body": "Escolha a alternativa que melhor traduz uma rotina confiável.",
+          "quiz": {
+            "options": [
+              "Registrar evidências e contexto da visita.",
+              "Guardar tudo apenas na memória.",
+              "Pular a revisão final para ganhar tempo."
+            ],
+            "answer": 0,
+            "explanation": "Registros claros criam rastreabilidade, facilitam acompanhamento e ajudam decisões futuras."
+          }
+        },
+        {
+          "id": "s6",
+          "type": "summary",
+          "kicker": "Conclusão",
+          "title": "Você construiu uma base para aprender continuamente.",
+          "body": "Seu progresso fica salvo no dispositivo. Volte, revise os conteúdos e avance quando quiser."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Fundo -->
+  <rect width="512" height="512" rx="120" fill="#0B5D3B"/>
+
+  <!-- brilho sutil -->
+  <path d="M40,120 C120,30 260,10 372,48 C430,68 468,108 492,150 L492,40 C492,18 474,0 452,0 L60,0 C38,0 20,18 20,40 L20,220 C24,182 30,148 40,120 Z"
+        fill="rgba(255,255,255,0.10)"/>
+
+  <!-- Escudo minimalista -->
+  <path d="M256 106
+           C210 130 170 142 136 152
+           V250
+           C136 336 196 392 256 414
+           C316 392 376 336 376 250
+           V152
+           C342 142 302 130 256 106 Z"
+        fill="rgba(255,255,255,0.16)"/>
+
+  <path d="M256 132
+           C216 152 184 162 156 170
+           V246
+           C156 322 206 370 256 390
+           C306 370 356 322 356 246
+           V170
+           C328 162 296 152 256 132 Z"
+        fill="rgba(255,255,255,0.22)"/>
+
+  <!-- Texto RT -->
+  <text x="256" y="285" text-anchor="middle"
+        font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial"
+        font-size="120" font-weight="900"
+        fill="#FFFFFF" letter-spacing="2">RT</text>
+
+  <!-- SC pequeno -->
+  <text x="256" y="355" text-anchor="middle"
+        font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial"
+        font-size="44" font-weight="900"
+        fill="rgba(255,255,255,0.92)" letter-spacing="8">SC</text>
+</svg>
